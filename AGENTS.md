@@ -39,7 +39,7 @@ Cuando las fuentes se contradicen, prevalece la que tenga el número menor en la
 | 2 | tool `get_best_practices` del MCP server `angular-cli` | Reglas de terceros de Google sobre buenas prácticas de Angular. | Al escribir o revisar el código TypeScript y las plantillas de componentes, servicios y directivas: tipado, signals, plantillas, inyección de dependencias y accesibilidad. |
 | 3 | tool `search_documentation` del MCP server `angular-cli` | [Documentación oficial de Angular](https://angular.dev/llms.txt) | Solo si en la skill `angular-developer` el tema no existe o le falta información. |
 | 4 | [Skill `angular-developer`](.agents/skills/angular-developer/SKILL.md) | Resumen de la [documentación oficial de Angular](https://angular.dev/llms.txt) | Al responder y usar APIs de Angular (aunque creas conocerla). Consúltala antes que `search_documentation`: al ser un resumen, se lee más rápido. |
-| 5 | [Skill `zod-4`](.agents/skills/zod-4/SKILL.md) | Breaking changes de Zod 4 | Al responder preguntas y editar codigo de Zod |
+| 5 | [Skill `zod-4`](.agents/skills/zod-4/SKILL.md) | Reglas, referencia de la API y breaking changes de Zod 4 | Al escribir, revisar o testear código de Zod (schemas, parseo, errores, tipos inferidos) y al responder preguntas sobre Zod, aunque creas conocer su API. |
 | 6 | Datos de entrenamiento | Tu conocimiento previo | Puedes usarlo, pero las fuentes anteriores tienen prioridad: este proyecto usa Angular 22 y Zod 4, cuyos breaking changes pueden dejar tus datos de entrenamiento desactualizados. Que esté desactualizado no significa que esté mal; solo que puede no aplicar a esta versión. |
 
 ## Buenas Practicas de Angular
