@@ -506,6 +506,19 @@ Debe mostrar la skill de herdr
 ✅ herdr    global · ~110 tokens
 ```
 
+### Angular DevTools
+[Clic aqui para instalar](https://chromewebstore.google.com/detail/angular-devtools/ienfalfjdbdpebioblfackkekamfmbnh)
+
+Extension de Google Chrome que sirve para:
+
+- **Ver la estructura de la aplicación**: muestra el árbol de componentes y directivas tal como Angular los organiza.
+
+- **Inspeccionar el estado**: puedes ver las propiedades de cada instancia de componente y de directiva.
+
+- **Analizar la detección de cambios (Profiler)**: muestra cada ciclo de change detection, qué lo provocó y cuánto tiempo dedicó Angular a cada uno.
+
+- **Ver el árbol de inyección de dependencias**: muestra cómo y por qué un token se resolvió a un servicio concreto.
+
 ### [Instalar `fnm` (Opcional)](https://github.com/Schniz/fnm)
 
 > [!NOTE]
