@@ -795,7 +795,7 @@ pn dlx skills add https://github.com/angular/angular --skill angular-developer
 3. La terminal hace las siguientes preguntas:
 
 * ¿Para que IA instalar la skill?
-Seleccionar Claude Code
+Seleccionar Claude Code o el Harness de IA que uses
 
 * ¿Cual es el alcance de la skill? (Install scope)
 Seleccionar Project
