@@ -93,11 +93,14 @@ Contiene iconos para todo. Sus estilos se pueden personalizar con _Tailwind_.
 > [!TIP]
 > # 🧠 **Aprende**
 
+> [!IMPORTANT]
+> ❗ **Importante**
+>
+> [Leer esto](#angular-conventions) para entender la arquitectura del proyecto.
+
 * 🎥 Puedes hacer clic en el nombre de cada tecnología para ver cursos y aprenderlas
 
 * [🔗 Enlace - HTTP Cats - Explicación de los Status HTTP](https://http.cat/)
-
-* [Leer esto](#angular-conventions) para entender la arquitectura del proyecto.
 
 * 🔗 Todo este proyecto usa Signals. Mira los siguientes videos para aprender:
 1. [Estados con Signals VS forma tradicional](https://youtu.be/jqGjE6iqkvg)
