@@ -1094,9 +1094,10 @@ Leer estas skills. Cuando las skills se contradicen, prevalece la que tenga el n
 | --------- | --------------------------------------------- |
 | 1         | `.agents/skills/angular-conventions/SKILL.md` |
 | 2         | `.agents/skills/angular-developer/SKILL.md`   |
+| 3         | `.agents/skills/zod-4/SKILL.md`               |
 
 Explica cada uno de los siguientes puntos con teoría y ejemplos, sin saltarte ninguno, basándote en ambas skills. Cuando sea posible, muestra un ejemplo correcto y uno incorrecto:
-- Estructura de archivos y carpetas (feature arquitecture)
+- Explicar feature arquitecture definido en la skill `angular-conventions` y su relacion con estructura de archivos y carpetas y Angular Router
 
 - Manejo de fechas: En este proyecto se usa Luxon y no `new Date` nativo de JavaScript
 
