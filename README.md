@@ -438,6 +438,14 @@ python3 -c "import json; print(json.load(open('package.json'))['dependencies'])"
 Son opcionales. Puedes ejecutar el proyecto sin ellas, pero te ayudarán a programar mejor.
 
 ### Herdr (Multiplexor de Terminales de IA)
+Permite organizar varias terminales con agentes de IA en pestañas y ventanas, evitando tener múltiples terminales independientes abiertas.
+
+Tambien sirve alternativas como:
+
+- [Orca](https://youtu.be/ze7AgvWfRwM?si=MnVb42vL8hfvD1KO)
+
+- [T3 Code](https://youtu.be/dxTdFiE-dQI?si=c9GXSbL9drx0dC1C)
+
 [Click aqui para aprender Herdr](https://youtu.be/VQ-swm4PQQU)
 
 1. Ejecutar Power Shell como administrador
@@ -452,7 +460,51 @@ powershell -c "irm https://releases.herdr.dev/app/install.ps1 | iex"
 powershell -c "irm https://releases.herdr.dev/core/install.ps1 | iex"
 ```
 
-Tambien sirve alternativas como [Orca](https://youtu.be/ze7AgvWfRwM?si=MnVb42vL8hfvD1KO)
+3. Cerrar y volver abrir Power Shell como administrador
+
+4.  Si la instalacion de Herdr es correcta, al ejecutar
+
+```console
+herdr --version
+```
+
+Debe mostrar un numero con la version de Herdr instalada
+
+5. Instalar skill de herdr
+
+```console
+pnpm dlx skills add https://github.com/herdrdev/herdr --skill herdr
+```
+
+6. La terminal hace las siguientes preguntas:
+
+* ¿Para que IA instalar la skill?
+Seleccionar Claude Code o el Harness de IA que uses
+
+* ¿Cual es el alcance de la skill? (Install scope)
+Seleccionar Global
+
+7. Ejecutar tu harness de IA con todos los permisos:
+
+```console
+codex --yolo
+```
+
+```console
+claude --dangerously-skip-permissions
+```
+
+8. Al listar las skills con el comando
+
+```console
+/skills
+```
+
+Debe mostrar la skill de herdr
+
+```console
+✅ herdr    global · ~110 tokens
+```
 
 ### [Instalar `fnm` (Opcional)](https://github.com/Schniz/fnm)
 
