@@ -52,7 +52,9 @@ Cuando las fuentes se contradicen, prevalece la que tenga el número menor en la
 
 * NO establezcas explícitamente `changeDetection: ChangeDetectionStrategy.OnPush`. `OnPush` es el valor por defecto.
 
-## Usar Angular Moderno, **NUNCA** Legacy
+## Breaking Changes mas Importantes de Angular
+Usar Angular Moderno, **NUNCA** Legacy
+
 | Angular moderno | Angular legacy |
 | --- | --- |
 | `input()` y `output()` con signals, importados desde `import { input, output } from '@angular/core'` | Decoradores `@Input()` y `@Output()` |
@@ -61,14 +63,12 @@ Cuando las fuentes se contradicen, prevalece la que tenga el número menor en la
 | `@Component({})` sin `standalone: true`, porque ese es el valor por defecto | `@Component({standalone: true })` |
 | Function interceptors | Class-based interceptors |
 | **Control Flow Directives:** `@for`, `@if`, `@switch`, `@case`, `@default` | `*ngFor`, `*ngIf`, `ngSwitch` |
-| Inyección de dependencias con `inject()` | Constructor injection, salvo la excepción de `@Injectable` |
+| Inyección de dependencias con `inject()` | Constructor injection, excepto `@Injectable`, que se reserva solo para casos avanzados (constructor injection, `useClass` / `useValue` / `useFactory`, scopes distintos a root). |
 | **Servicios singleton:** `@Service()`. Es el equivalente moderno y conciso, ya provee la instancia como singleton en root por defecto, sin configuración extra | `@Injectable({providedIn: 'root'})` |
-| Forms with signals | `ngModel` (Template-driven Forms), `FormGroup` (Reactive Forms), callback tipo `onChange`. |
-
-**Excepción:** reservar `@Injectable` solo para casos avanzados (constructor injection, `useClass` / `useValue` / `useFactory`, scopes distintos a root).
+| Forms with signals importado desde `@angular/forms/signals` | `ngModel` (Template-driven Forms), `FormGroup` (Reactive Forms), callback tipo `onChange`. |
 
 ## Formularios
-* Usar signal forms importado desde `@angular/forms/signals` junto con los componentes UI de formularios de Spartan NG ubicados en `src\shared\design\ui\spartan-ng\form`
+* Usar forms with signals junto con los componentes UI de formularios de Spartan NG ubicados en `src\shared\design\ui\spartan-ng\form`
 
 * Conectar el Zod schema con signal forms usando `import { validateStandardSchema } from '@angular/forms/signals'`, invocándolo dentro de la schema function, que es el callback que recibe `form()` como segundo argumento
 
