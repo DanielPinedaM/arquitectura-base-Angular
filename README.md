@@ -110,13 +110,18 @@ Contiene iconos para todo. Sus estilos se pueden personalizar con _Tailwind_.
 5. [input y output con Signals `import { input, output } from '@angular/core'`](https://youtu.be/_XnEoK47Il0?si=-FGhn2ho6J1Dmn8B)
 
 * 🔗 Mira estos enlaces para que aprendas de IA enfocada en desarrollo de software:
-1. [Ollama: IA local gratis](https://youtu.be/p2zZ6zuaCDM)
+1. **IA Local Gratis:**
+- [Parámetros, cuantización y overhead](https://youtu.be/ayaDYisqJHI)
+- [Ollama](https://youtu.be/p2zZ6zuaCDM)
+- [LM Studio](https://youtu.be/uAFufHQ706o?si=sZVkZ5TuxWLzLKfG)
+
 2. [Spec Driven Development](https://www.youtube.com/watch?v=_jJJDQOXSxM)
 3. [Categorización de los tipos de IA: Modelos, Harnesses y Orquestadores](https://youtu.be/_HxDbdItVcs?si=VB6SHcZB1enB2Qvl)
 4. [Mejores Modelos de IA](https://youtu.be/EPz00z1ACPc?si=Dkw3zECIk1d84YxX)
 5. [Mejores Harnesses de IA](https://youtu.be/Fzn9uWRRDXM?si=NJJmsOYuzTXl_aad)
 6. [Mejores Orquestadores de IA](https://youtu.be/rANNn5fIVmg?si=RxFAUjPUEYzXJpbq)
 7. [Desarrollo de software con IA: MCP, CLI, RAG](https://youtu.be/sn1o1Hr1pJs)
+8. [Testing con IA](https://youtu.be/uZ1QVeKvo_0?si=AmxvX2ecisb4MopP)
 
 # ⬇️ Instalaciones
 
