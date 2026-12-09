@@ -393,6 +393,47 @@ Este proyecto esta configurado para usar IA de pago y desde la terminal. **NO** 
 
   * Uso de Skills y MCP para reducir las _alucinaciones_ de la IA, permitiéndole a la IA consultar documentación oficial actualizada y seguir buenas prácticas.
 
+### Python 3
+1. [Clic aqui para instalar Python 3](https://www.python.org/downloads/)
+
+2. Abrir CMD
+
+3. Si la instalacion de Python es correcta, al ejecutar
+
+```console
+python --version
+```
+
+Debe mostrar un numero con la version de Python instalada
+
+4. Instalar Numpy
+
+```console
+python -m pip install numpy
+```
+
+5. Instalar Pandas
+
+```console
+python -m pip install pandas
+```
+
+6. Si la instalacion de Pandas y Numpy es correcta, al ejecutar
+
+```console
+python -c "import numpy, pandas; print(numpy.__version__); print(pandas.__version__)"
+```
+
+Debe mostrar numeros con la version de Pandas y Numpy instalada
+
+Aunque el backend del proyecto no use Python y los agentes de IA de terminal funcionen sin Python, es recomendable instalarlo, porque a menudo los agentes de IA usan Python de forma automatica para ejecutar scripts que analizan y editan código.
+
+**Ejemplo:** En un proyecto de TypeScript, el agente de IA puede ejecutar esto para leer las dependencias de `package.json`:
+
+```console
+python3 -c "import json; print(json.load(open('package.json'))['dependencies'])"
+```
+
 ## Instalaciones Recomendadas
 Son opcionales. Puedes ejecutar el proyecto sin ellas, pero te ayudarán a programar mejor.
 
@@ -412,17 +453,6 @@ powershell -c "irm https://releases.herdr.dev/core/install.ps1 | iex"
 ```
 
 Tambien sirve alternativas como [Orca](https://youtu.be/ze7AgvWfRwM?si=MnVb42vL8hfvD1KO)
-
-### Python 3
-[Clic aqui para instalar Python 3](https://www.python.org/downloads/)
-
-Aunque el backend del proyecto no use Python y los agentes de IA de terminal funcionen sin Python, es recomendable instalarlo, porque a menudo los agentes de IA usan Python de forma automatica para ejecutar scripts que analizan y editan código.
-
-**Ejemplo:** En un proyecto de TypeScript, el agente de IA puede ejecutar esto para leer las dependencias de `package.json`:
-
-```console
-python3 -c "import json; print(json.load(open('package.json'))['dependencies'])"
-```
 
 ### [Instalar `fnm` (Opcional)](https://github.com/Schniz/fnm)
 
