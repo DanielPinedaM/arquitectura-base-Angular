@@ -40,49 +40,45 @@ function processOrder(data: unknown) {
 
 ```typescript
 // orders/schemas.ts
-import { createZodDto } from "nestjs-zod"
 import * as z from "zod"
 
 export const OrderSchema = z.object({ id: z.string(), total: z.number().nonnegative() })
 
-export class OrderDto extends createZodDto(OrderSchema) {}
+export type OrderDto = z.infer<typeof OrderSchema>
 ```
 
 ```typescript
 // orders/orders.controller.ts
 import { Body, Controller, Post } from "@nestjs/common"
-import * as z from "zod"
 import { OrderDto, OrderSchema } from "./schemas"
 
 @Controller("orders")
 export class OrdersController {
-  // Parsear UNA SOLA VEZ en el límite: el ZodValidationPipe global valida el DTO
+  // Parsear UNA SOLA VEZ en el límite: el StandardSchemaValidationPipe global valida el DTO
   // y responde 400 con una entrada inválida
   @Post()
-  create(@Body() order: OrderDto) {
+  create(@Body({ schema: OrderSchema }) order: OrderDto) {
     // Pasar los datos tipados hacia adentro — se acabó el unknown
     return processOrder(order)
   }
 }
 
 // La lógica de dominio recibe datos tipados — no necesita parseo
-function calculateDiscount(order: Order): number {
+function calculateDiscount(order: OrderDto): number {
   return order.total > 100 ? order.total * 0.1 : 0
 }
 
-function processOrder(order: Order) {
+function processOrder(order: OrderDto) {
   const discount = calculateDiscount(order)
   return { total: order.total - discount }
 }
-
-type Order = z.infer<typeof OrderSchema>
 ```
 
 # Tabla de decisión: dónde parsear
 
 | Límite | Dónde se parsea |
 |----------|--------------------------|
-| Controller de Nest.js | `@Body()` tipado con un DTO de `createZodDto` — el `ZodValidationPipe` global parsea antes del handler |
+| Controller de Nest.js | `@Body({ schema: Schema })` tipado con `z.infer<typeof Schema>` — el `StandardSchemaValidationPipe` global parsea antes del handler |
 | tRPC | `.input(Schema)` — el framework parsea por ti |
 | Server Action de Next.js | Al inicio de la función de la action, antes de cualquier lógica |
 | React Hook Form | `zodResolver(Schema)` — el resolver parsea al hacer submit |

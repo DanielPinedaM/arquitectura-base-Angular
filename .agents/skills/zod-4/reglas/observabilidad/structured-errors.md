@@ -9,33 +9,64 @@ Usa z.flattenError() para logs compactos y estructurados con IDs de correlación
 
 Los objetos `ZodError` crudos contienen arrays de issues profundamente anidados con metadata interna. Registrarlos directamente en los logs produce una salida ruidosa y sin estructura que es imposible de filtrar, de usar para alertas o de consultar en las herramientas de agregación de logs (Datadog, Grafana, ELK).
 
+En Nest.js, el `exceptionFactory` del `StandardSchemaValidationPipe` global devuelve una `SchemaValidationException` con el `ZodError` de la entrada inválida, y el pipe la lanza: los issues que recibe son issues de Zod cuando el schema es de Zod. La excepción va en `schema-validation.exception.ts`, y el pipe se registra en `main.ts`:
+
+```typescript
+import { BadRequestException } from "@nestjs/common"
+import * as z from "zod"
+
+export class SchemaValidationException extends BadRequestException {
+  constructor(readonly zodError: z.ZodError) {
+    super(
+      zodError.issues.map((issue) =>
+        issue.path.length ? `${issue.path.map(String).join(".")}: ${issue.message}` : issue.message,
+      ),
+    )
+  }
+}
+```
+
+```typescript
+import { StandardSchemaValidationPipe } from "@nestjs/common"
+import * as z from "zod"
+import { SchemaValidationException } from "./schema-validation.exception"
+
+app.useGlobalPipes(
+  new StandardSchemaValidationPipe({
+    exceptionFactory: (issues) =>
+      new SchemaValidationException(
+        new z.ZodError(issues.filter((issue): issue is z.core.$ZodIssue => "code" in issue)),
+      ),
+  }),
+)
+```
+
 # Incorrecto
 
 ```typescript
 // users/schemas.ts
-import { createZodDto } from "nestjs-zod"
 import * as z from "zod"
 
 export const UserSchema = z.object({ name: z.string(), email: z.email() })
 
-export class UserDto extends createZodDto(UserSchema) {}
+export type UserDto = z.infer<typeof UserSchema>
 ```
 
 ```typescript
-// validation-log.filter.ts — atrapa la ZodValidationException del ZodValidationPipe global
+// validation-log.filter.ts — atrapa la SchemaValidationException del StandardSchemaValidationPipe global
 import { ArgumentsHost, Catch, ExceptionFilter, Logger } from "@nestjs/common"
 import { HttpAdapterHost } from "@nestjs/core"
-import { ZodValidationException } from "nestjs-zod"
+import { SchemaValidationException } from "./schema-validation.exception"
 
 // BUG: el ZodError crudo es ruidoso y no se puede consultar
-@Catch(ZodValidationException)
+@Catch(SchemaValidationException)
 export class ValidationLogFilter implements ExceptionFilter {
   private readonly logger = new Logger("Validation")
 
   constructor(private readonly httpAdapterHost: HttpAdapterHost) {}
 
-  catch(exception: ZodValidationException, host: ArgumentsHost) {
-    this.logger.error("Validation failed", { error: exception.getZodError() })
+  catch(exception: SchemaValidationException, host: ArgumentsHost) {
+    this.logger.error("Validation failed", { error: exception.zodError })
     // Registra en el log un objeto anidado enorme con metadata interna de Zod
     // No se puede buscar por nombre de campo, schema o petición
     const { httpAdapter } = this.httpAdapterHost
@@ -58,22 +89,21 @@ if (!result.success) {
 // validation-log.filter.ts
 import { ArgumentsHost, Catch, ExceptionFilter, Logger } from "@nestjs/common"
 import { HttpAdapterHost } from "@nestjs/core"
-import { ZodValidationException } from "nestjs-zod"
 import * as z from "zod"
+import { SchemaValidationException } from "./schema-validation.exception"
 
 // Registrarlo en el módulo raíz: { provide: APP_FILTER, useClass: ValidationLogFilter }
-@Catch(ZodValidationException)
+@Catch(SchemaValidationException)
 export class ValidationLogFilter implements ExceptionFilter {
   private readonly logger = new Logger("Validation")
 
   constructor(private readonly httpAdapterHost: HttpAdapterHost) {}
 
-  catch(exception: ZodValidationException, host: ArgumentsHost) {
+  catch(exception: SchemaValidationException, host: ArgumentsHost) {
     const { httpAdapter } = this.httpAdapterHost
     const ctx = host.switchToHttp()
     const request = ctx.getRequest<{ headers: Record<string, string | string[] | undefined> }>()
-    const error = exception.getZodError()
-    const flat = error instanceof z.ZodError ? z.flattenError(error) : { formErrors: [], fieldErrors: {} }
+    const flat = z.flattenError(exception.zodError)
 
     this.logger.warn({
       event: "validation_failed",

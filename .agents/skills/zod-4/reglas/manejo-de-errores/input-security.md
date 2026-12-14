@@ -9,7 +9,7 @@ reportInput filtra datos sensibles. Nunca habilites reportInput en producción. 
 
 La opción de parseo `reportInput` incluye el valor de entrada crudo en cada issue. Zod lo omite por defecto por esta razón (zod.dev/error-customization). Si se habilita en producción, los datos sensibles (contraseñas, tokens, PII) terminan en los logs de errores, en los sistemas de monitoreo y en las respuestas de la API.
 
-En Nest.js, las peticiones se validan con un DTO de `createZodDto` y el `ZodValidationPipe` global; `reportInput` es una opción de las llamadas a `safeParse()` que haces tú, como la que valida la respuesta de otro servicio.
+En Nest.js, las peticiones se validan con el schema que recibe `@Body({ schema })` y el `StandardSchemaValidationPipe` global; `reportInput` es una opción de las llamadas a `safeParse()` que haces tú, como la que valida la respuesta de otro servicio.
 
 # Incorrecto
 

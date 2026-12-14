@@ -4,37 +4,33 @@
 
 Zod pertenece a los **límites del sistema** — los puntos donde tu aplicación recibe datos que no controla. Parsea una sola vez en el límite y luego pasa los datos tipados hacia adentro. La lógica de dominio nunca debería ser `unknown`.
 
-## Nest.js — DTO en el controller y `ZodValidationPipe` global
+## Nest.js — DTO en el controller y `StandardSchemaValidationPipe` global
 
-### En el controller, con un DTO de `createZodDto`
+### En el controller, con la opción `schema` de `@Body()`
 
 ```typescript
 // users/schemas.ts
-import { createZodDto } from "nestjs-zod"
 import * as z from "zod"
 
 export const CreateUserSchema = z.object({ name: z.string().min(1), email: z.email() })
 
-export class CreateUserDto extends createZodDto(CreateUserSchema) {}
+export type CreateUserDto = z.infer<typeof CreateUserSchema>
 ```
 
 ```typescript
 // users/users.controller.ts
 import { Body, Controller, Post } from "@nestjs/common"
-import * as z from "zod"
 import { CreateUserDto, CreateUserSchema } from "./schemas"
 
-type CreateUser = z.infer<typeof CreateUserSchema>
-
-async function createUser(input: CreateUser) {
+async function createUser(input: CreateUserDto) {
   return { id: crypto.randomUUID(), ...input }
 }
 
 @Controller("api/users")
 export class UsersController {
   @Post() // responde 201 por defecto
-  create(@Body() body: CreateUserDto) {
-    // el ZodValidationPipe global ya validó body; con una entrada inválida responde 400
+  create(@Body({ schema: CreateUserSchema }) body: CreateUserDto) {
+    // el StandardSchemaValidationPipe global ya validó body; con una entrada inválida responde 400
     return createUser(body)
   }
 }
@@ -42,26 +38,27 @@ export class UsersController {
 
 ### Como pipe global (para la validación compartida)
 
-Registra el pipe una sola vez, en el módulo raíz: valida el `@Body()`, el `@Query()` y el `@Param()` de todos los handlers tipados con un DTO de `createZodDto`. `createZodValidationPipe` crea el pipe con el mismo formato de error para todas las rutas.
+Registra el pipe una sola vez, en el módulo raíz: valida el `@Body()`, el `@Query()` y el `@Param()` de todos los handlers que reciben un schema en la opción `schema`; los parámetros sin `schema` pasan sin validar. Su `exceptionFactory` da el mismo formato de error a todas las rutas: recibe los issues de Standard Schema, que con un schema de Zod son issues de Zod, y con ellos se arma el `ZodError` para `z.flattenError()`.
 
 ```typescript
 // app.module.ts
-import { BadRequestException, Module } from "@nestjs/common"
+import { BadRequestException, Module, StandardSchemaValidationPipe } from "@nestjs/common"
 import { APP_PIPE } from "@nestjs/core"
-import { createZodValidationPipe } from "nestjs-zod"
 import * as z from "zod"
 import { UsersController } from "./users/users.controller"
 
-const AppZodValidationPipe = createZodValidationPipe({
-  createValidationException: (error) =>
+const appValidationPipe = new StandardSchemaValidationPipe({
+  exceptionFactory: (issues) =>
     new BadRequestException({
-      errors: error instanceof z.ZodError ? z.flattenError(error).fieldErrors : {},
+      errors: z.flattenError(
+        new z.ZodError(issues.filter((issue): issue is z.core.$ZodIssue => "code" in issue)),
+      ).fieldErrors,
     }),
 })
 
 @Module({
   controllers: [UsersController],
-  providers: [{ provide: APP_PIPE, useClass: AppZodValidationPipe }],
+  providers: [{ provide: APP_PIPE, useValue: appValidationPipe }],
 })
 export class AppModule {}
 ```
@@ -70,9 +67,9 @@ export class AppModule {}
 
 | Enfoque | Úsalo cuando |
 |----------|----------|
-| DTO de `createZodDto` | Un handler recibe `@Body()`, `@Query()` o `@Param()`: el DTO tipa el parámetro y le da el schema al pipe |
-| `ZodValidationPipe` global | Siempre: valida todos los DTOs en un solo lugar |
-| `createZodValidationPipe` | Todas las rutas necesitan el mismo formato de error personalizado |
+| Opción `schema` del decorador | Un handler recibe `@Body()`, `@Query()` o `@Param()`: le da el schema al pipe, y el DTO de `z.infer` tipa el parámetro |
+| `StandardSchemaValidationPipe` global | Siempre: valida todos los parámetros con schema en un solo lugar |
+| `exceptionFactory` del pipe | Todas las rutas necesitan el mismo formato de error personalizado |
 
 ## tRPC — parseo con `.input()`
 
@@ -396,7 +393,7 @@ Si usas un ORM completamente tipado como Prisma o Drizzle, que genera los tipos 
 
 | Límite | Quién parsea | Ubicación del schema |
 |----------|------------|-----------------|
-| Controller de Nest.js | El `ZodValidationPipe` global, con un DTO de `createZodDto` | `[resource]/schemas.ts`, junto al controller |
+| Controller de Nest.js | El `StandardSchemaValidationPipe` global, con el schema en `@Body({ schema })` | `[resource]/schemas.ts`, junto al controller |
 | Procedure de tRPC | tRPC mediante `.input()` | Inline o coubicado |
 | Server Action de Next.js | Al inicio de la función de la action | Junto a la action |
 | React Hook Form | zodResolver | `features/[name]/form-schemas.ts` |

@@ -351,7 +351,7 @@ it("rejects invalid email", () => {
 export class UsersController {
   @Post()
   create(@Body() body: unknown) {
-    // ¡Sin validación! body no usa un DTO de createZodDto, así que el ZodValidationPipe
+    // ¡Sin validación! @Body() no recibe un schema, así que el StandardSchemaValidationPipe
     // global no lo valida y va directo a la base de datos
     return db.users.create(body)
   }
@@ -368,7 +368,7 @@ it("API rejects invalid input with field errors", async () => {
     .send({ name: "", email: "bad" })
     .expect(400)
 
-  expect(res.body.errors).toHaveProperty("email")
+  expect(res.body.message).toContainEqual(expect.stringMatching(/^email: /))
 })
 
 it("API accepts valid input", async () => {
