@@ -1199,7 +1199,19 @@ Permite que la IA te haga preguntas para aclarar tus objetivos y eliminar ambigÃ
 ```
 
 ## `zod-4`
-Esta skill esta basada en [este repositorio de GitHub](https://github.com/anivar/zod-skill). Le explica a la IA:
+Esta skill esta basada en:
+- [Este repositorio de GitHub con skill de Zod 4](https://github.com/anivar/zod-skill)
+
+- Enlaces de breaking changes de Zod 4:
+  - [Changelog de Zod 4](https://zod.dev/v4/changelog)
+
+  - [breaking changes de Zod 4](https://zod.dev/v4)
+
+  - [breaking changes de Zod 4.5](https://zod.dev/blog/zod-4-5)
+
+  - [breaking changes de Zod 4.6](https://zod.dev/blog/zod-4-6)
+
+Le explica a la IA:
 - Â¿Donde usar Zod? por ejemplo en los formularios
 
 - Buenas practicas de Zod
