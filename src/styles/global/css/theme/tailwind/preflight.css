@@ -85,7 +85,7 @@ body {
 
   text-rendering: optimizeSpeed;
 
-  overflow-x: hidden;
+  overflow-x: clip;
 
   /* suavizar texto */
   -webkit-font-smoothing: antialiased;
@@ -101,7 +101,7 @@ app-main-wrapper {
   height: 100vh;
   height: 100dvh;
 
-  overflow: hidden;
+  overflow: clip;
 }
 
 /*
