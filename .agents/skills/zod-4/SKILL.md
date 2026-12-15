@@ -133,7 +133,7 @@ Cuando la skill `zod-4` y la documentación oficial de Zod se contradicen, tiene
 
 | Título y ruta archivo | ¿Cuándo leerlo? |
 | --- | --- |
-| [Usar safeParse() para la entrada del usuario](reglas/parseo-e-inferencia/use-safeParse.md) | Al validar entrada del usuario o de una API: usa `safeParse()` y su resultado discriminado en lugar de `parse()` con try/catch. |
+| [Usar safeParse() en lugar de parse() al parsear a mano](reglas/parseo-e-inferencia/use-safeParse.md) | Al parsear a mano datos que ningún framework valida por ti (Server Actions y Route Handlers de Next.js, respuestas de APIs externas): usa `safeParse()` y su resultado discriminado en lugar de `parse()` con try/catch. No lo uses para la entrada del usuario que valida el framework: el `StandardSchemaValidationPipe` en Nest.js, `validateStandardSchema` en Angular y `zodResolver` en React Hook Form. |
 | [Usar parseAsync para refinamientos asíncronos](reglas/parseo-e-inferencia/async-required.md) | Cuando un schema tiene refinamientos o transformaciones asíncronos: usa `parseAsync()`, `safeParseAsync()` o `.validateAsync()`. |
 | [Inferir los tipos a partir de los schemas](reglas/parseo-e-inferencia/infer-types.md) | Al tipar datos validados: usa `z.infer` o `z.input` en lugar de interfaces duplicadas, y `z.toZod<T>()` cuando el tipo viene primero. |
 | [Usar .validate() cuando solo necesitas un booleano](reglas/parseo-e-inferencia/validate-boolean.md) | Cuando solo necesitas saber si la entrada es válida (filtros, guards): usa `.validate()`, y `safeParse()` si necesitas el valor transformado o los issues. |

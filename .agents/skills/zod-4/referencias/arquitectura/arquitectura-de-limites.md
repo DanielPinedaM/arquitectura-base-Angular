@@ -402,7 +402,7 @@ Si usas un ORM completamente tipado como Prisma o Drizzle, que genera los tipos 
 |----------|------------|-----------------|
 | Controller de Nest.js | El `StandardSchemaValidationPipe` global, con el schema en `@Body({ schema })` | `dto/[nombre-de-la-feature].schemas.ts`, en la carpeta de la feature del controller |
 | Procedure de tRPC | tRPC mediante `.input()` | Inline o en `schemas/[nombre-de-la-feature].schemas.ts`, junto al router |
-| Server Action de Next.js | Al inicio de la función de la action | `schemas/[nombre-de-la-feature].schemas.ts`, junto a la action |
+| Server Action de Next.js | `safeParse()` al inicio de la función de la action | `schemas/[nombre-de-la-feature].schemas.ts`, junto a la action |
 | React Hook Form | zodResolver | `schemas/[nombre-de-la-feature].schemas.ts`, en la carpeta padre del componente del formulario |
 | Signal Forms de Angular | `validateStandardSchema()` en la schema function de `form()` | `schemas/[nombre-de-la-feature].schemas.ts`, en la carpeta padre del componente del formulario |
 | Variables de entorno | Al arrancar (parse, no safeParse) | `config/schemas/env.schemas.ts`; el parseo, en `config/env.ts` |

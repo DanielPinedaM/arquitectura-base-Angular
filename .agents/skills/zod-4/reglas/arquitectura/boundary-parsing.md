@@ -80,7 +80,7 @@ function processOrder(order: OrderDto) {
 |----------|--------------------------|
 | Controller de Nest.js | `@Body({ schema: Schema })` tipado con `z.infer<typeof Schema>` — el `StandardSchemaValidationPipe` global parsea antes del handler |
 | tRPC | `.input(Schema)` — el framework parsea por ti |
-| Server Action de Next.js | Al inicio de la función de la action, antes de cualquier lógica |
+| Server Action de Next.js | `safeParse()` al inicio de la función de la action, antes de cualquier lógica |
 | React Hook Form | `zodResolver(Schema)` — el resolver parsea al hacer submit |
 | Signal Forms de Angular | `validateStandardSchema(schemaPath, Schema)` en la schema function de `form()` |
 | Variables de entorno | Al arrancar la app (p. ej., `envSchema.parse(process.env)`) |

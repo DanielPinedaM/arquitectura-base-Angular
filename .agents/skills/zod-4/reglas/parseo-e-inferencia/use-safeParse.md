@@ -3,11 +3,21 @@ tags: parseo, safeParse, manejo-de-errores, validación
 ---
 
 # Resumen
-Usa safeParse() en lugar de parse() para evitar lanzar excepciones con una entrada inválida.
+Cuando parseas a mano, usa safeParse() en lugar de parse() para evitar lanzar excepciones con una entrada inválida. No llames a safeParse() para la entrada del usuario que valida el framework.
 
 # Problema
 
 `parse()` lanza un `ZodError` con una entrada inválida. Envolverlo en un try/catch es verboso y propenso a errores — pierdes el resultado discriminado de éxito/error y te arriesgas a capturar errores no relacionados.
+
+`safeParse()` sirve para evitar ese try/catch cuando parseas a mano, no para validar la entrada del usuario. En estos límites, la entrada del usuario la valida el framework con el schema, sin que llames a `safeParse()` ni a `parse()`:
+
+| Entrada del usuario | Quién la valida |
+| --- | --- |
+| `@Body()`, `@Query()` y `@Param()` de un controller de Nest.js | El `StandardSchemaValidationPipe` global, con el schema en la opción `schema` del decorador |
+| Formulario de Signal Forms de Angular | `validateStandardSchema()` dentro de la schema function de `form()` |
+| Formulario de React Hook Form | `zodResolver(schema)` en `useForm()` |
+
+Usa `safeParse()` solo donde parseas a mano porque ningún framework valida por ti: en las Server Actions y los Route Handlers de Next.js y en las respuestas de APIs externas.
 
 # Incorrecto
 
@@ -15,7 +25,7 @@ Usa safeParse() en lugar de parse() para evitar lanzar excepciones con una entra
 const UserSchema = z.object({ name: z.string(), email: z.email() })
 
 // BUG: try/catch es verboso y captura errores no relacionados
-function validateInput(data: unknown) {
+function parseUserResponse(data: unknown) {
   try {
     const result = UserSchema.parse(data)
     return { success: true, data: result }
@@ -31,7 +41,8 @@ function validateInput(data: unknown) {
 # Correcto
 
 ```typescript
-function validateInput(data: unknown) {
+// la respuesta de una API externa no la valida ningún framework: se parsea a mano
+function parseUserResponse(data: unknown) {
   const result = UserSchema.safeParse(data)
   if (!result.success) {
     return { success: false, errors: result.error.issues }

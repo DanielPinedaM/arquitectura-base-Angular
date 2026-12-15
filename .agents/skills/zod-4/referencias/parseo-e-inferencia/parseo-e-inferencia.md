@@ -27,7 +27,7 @@ if (result.success) {
 }
 ```
 
-Preferido para toda la entrada del usuario, los límites de API, los datos de formularios.
+Úsalo cuando parseas a mano datos en los que lo inválido es esperado: Server Actions y Route Handlers de Next.js y respuestas de APIs externas. No lo uses para la entrada del usuario que valida el framework con el schema: el `StandardSchemaValidationPipe` en Nest.js, `validateStandardSchema` en Signal Forms de Angular y `zodResolver` en React Hook Form.
 
 ### parseAsync(data)
 
@@ -67,12 +67,14 @@ Usa `.validateAsync()` para refinamientos y transformaciones asíncronos.
 | Método | Lanza con datos inválidos | Asíncrono | Úsalo cuando |
 |--------|--------|-------|----------|
 | `parse()` | Sí | No | Datos internos, config — inválido = bug |
-| `safeParse()` | No | No | Entrada del usuario, API — inválido = esperado |
+| `safeParse()` | No | No | Parseo a mano donde lo inválido es esperado: Server Actions y Route Handlers de Next.js, APIs externas |
 | `parseAsync()` | Sí | Sí | Refinamientos asíncronos, datos internos |
-| `safeParseAsync()` | No | Sí | Refinamientos asíncronos, entrada del usuario |
+| `safeParseAsync()` | No | Sí | Lo mismo que `safeParse()`, con refinamientos asíncronos |
 | `validate()` | No | No | Solo se necesita un sí o un no; entrada grande no confiable |
 | `validateAsync()` | No | Sí | Lo mismo, con refinamientos asíncronos |
 | `decode()` / `encode()` | Sí | No | Codecs: entrada tipada, ambas direcciones (también existen `safeDecode`, `decodeAsync`, etc.) |
+
+La entrada del usuario que valida el framework no está en esta tabla: en Nest.js, en Signal Forms de Angular y en React Hook Form el framework la valida con el schema, sin que llames a ninguno de estos métodos.
 
 `.safeParse()` reporta todos los issues, así que su trabajo crece con la entrada: un millón de elementos de array inválidos producen un millón de issues. Acota esa entrada con `.max()` o con un límite de tamaño del body, o usa `.validate()`.
 
