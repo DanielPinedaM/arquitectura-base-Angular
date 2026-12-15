@@ -57,16 +57,30 @@ src/
     types.ts                # solo tipos z.infer — sin schemas crudos
 ```
 
-En un proyecto de Angular, el formulario es un componente con su template, y su schema va en `schemas/profile.schemas.ts`, dentro de la carpeta del componente:
+En Angular, el formulario es un componente con su template, y su schema va en `schemas/profile.schemas.ts`, dentro de la carpeta del componente:
 
 ```text
 src/
-  features/
-    profile/
-      schemas/
-        profile.schemas.ts          # schema de validación del formulario
-      profile-form.component.ts
-      profile-form.component.html
+  app/
+    features/
+      perfil/
+        schemas/
+          profile.schemas.ts        # schema de validación del formulario
+        profile-form.component.ts
+        profile-form.component.html
+```
+
+En Next.js con App Router, el formulario es un Client Component, y su schema va en `schemas/profile.schemas.ts`, dentro de la carpeta del componente:
+
+```text
+src/
+  app/
+    (features)/
+      perfil/
+        schemas/
+          profile.schemas.ts        # schema de validación del formulario
+        ProfileForm.tsx
+        page.tsx
 ```
 
 En un proyecto de Nest.js, el schema y su DTO van en `dto/[nombre-de-la-feature].schemas.ts`, dentro de la carpeta de la feature:
