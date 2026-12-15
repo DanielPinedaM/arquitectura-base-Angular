@@ -9,7 +9,7 @@ Zod pertenece a los **límites del sistema** — los puntos donde tu aplicación
 ### En el controller, con la opción `schema` de `@Body()`
 
 ```typescript
-// users/schemas.ts
+// users/dto/users.schemas.ts
 import * as z from "zod"
 
 export const CreateUserSchema = z.object({ name: z.string().min(1), email: z.email() })
@@ -20,7 +20,7 @@ export type CreateUserDto = z.infer<typeof CreateUserSchema>
 ```typescript
 // users/users.controller.ts
 import { Body, Controller, Post } from "@nestjs/common"
-import { CreateUserDto, CreateUserSchema } from "./schemas"
+import { CreateUserDto, CreateUserSchema } from "./dto/users.schemas"
 
 async function createUser(input: CreateUserDto) {
   return { id: crypto.randomUUID(), ...input }
@@ -107,7 +107,7 @@ No llamas a `safeParse()` tú mismo. tRPC acepta cualquier Standard Schema, incl
 ## Server Actions de Next.js
 
 ```typescript
-// app/posts/schemas.ts
+// app/posts/schemas/posts.schemas.ts
 import * as z from "zod"
 
 export const CreatePostSchema = z.object({
@@ -121,7 +121,7 @@ export const CreatePostSchema = z.object({
 "use server"
 import { revalidatePath } from "next/cache"
 import * as z from "zod"
-import { CreatePostSchema } from "./schemas"
+import { CreatePostSchema } from "./schemas/posts.schemas"
 
 export async function createPost(formData: FormData) {
   // Parsear al inicio de la action
@@ -143,7 +143,7 @@ export async function createPost(formData: FormData) {
 ### Route Handlers de Next.js
 
 ```typescript
-// app/api/users/schemas.ts
+// app/api/users/schemas/users.schemas.ts
 import * as z from "zod"
 
 export const CreateUserSchema = z.object({ name: z.string().min(1), email: z.email() })
@@ -152,7 +152,7 @@ export const CreateUserSchema = z.object({ name: z.string().min(1), email: z.ema
 ```typescript
 // app/api/users/route.ts
 import * as z from "zod"
-import { CreateUserSchema } from "./schemas"
+import { CreateUserSchema } from "./schemas/users.schemas"
 
 declare function createUser(input: z.infer<typeof CreateUserSchema>): Promise<{ id: string }>
 
@@ -178,7 +178,7 @@ export async function POST(request: Request) {
 La librería de formularios se encarga del límite:
 
 ```typescript
-// features/profile/form-schemas.ts
+// features/profile/schemas/profile.schemas.ts
 import * as z from "zod"
 
 export const ProfileSchema = z.object({
@@ -192,7 +192,7 @@ export const ProfileSchema = z.object({
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
-import { ProfileSchema } from "./form-schema"
+import { ProfileSchema } from "./schemas/profile.schemas"
 
 type ProfileForm = z.infer<typeof ProfileSchema>
 
@@ -222,7 +222,7 @@ function ProfileEditor() {
 Signal Forms se encarga del límite: `validateStandardSchema()` aplica el schema de Zod dentro de la schema function, el callback que recibe `form()` como segundo argumento.
 
 ```typescript
-// features/profile/form-schemas.ts
+// features/profile/schemas/profile.schemas.ts
 import * as z from "zod"
 
 export const ProfileSchema = z.object({
@@ -237,7 +237,7 @@ import { Component, signal } from "@angular/core"
 import { form, FormField, FormRoot, validateStandardSchema } from "@angular/forms/signals"
 import { HlmInputTextImports } from "@spartan-ng/input-text"
 import * as z from "zod"
-import { ProfileSchema } from "./form-schema"
+import { ProfileSchema } from "./schemas/profile.schemas"
 
 type ProfileForm = z.input<typeof ProfileSchema>
 
@@ -287,13 +287,20 @@ Parsea las variables de entorno una sola vez al arrancar la aplicación. Falla r
 ### Enfoque manual
 
 ```typescript
-// config/env.ts — se parsea en el momento del import
-const EnvSchema = z.object({
+// config/schemas/env.schemas.ts
+import * as z from "zod"
+
+export const EnvSchema = z.object({
   DATABASE_URL: z.url(),
   API_KEY: z.string().min(1),
   PORT: z.coerce.number().pipe(z.int().min(1).max(65535)).default(3000),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 })
+```
+
+```typescript
+// config/env.ts — se parsea en el momento del import
+import { EnvSchema } from "./schemas/env.schemas"
 
 export const env = EnvSchema.parse(process.env)
 // La app se cae al arrancar si el env es inválido — esto es intencional
@@ -325,7 +332,7 @@ export const env = createEnv({
 Valida siempre los datos que vienen de servicios externos — sus schemas pueden cambiar sin previo aviso.
 
 ```typescript
-// weather/schemas.ts
+// weather/schemas/weather.schemas.ts
 import * as z from "zod"
 
 export const WeatherResponse = z.object({
@@ -338,7 +345,7 @@ export const WeatherResponse = z.object({
 ```typescript
 // weather/client.ts
 import * as z from "zod"
-import { WeatherResponse } from "./schemas"
+import { WeatherResponse } from "./schemas/weather.schemas"
 
 class ExternalServiceError extends Error {}
 
@@ -365,7 +372,7 @@ export async function getWeather(city: string) {
 Parsea los resultados de la BD cuando el schema podría desviarse de la forma real de la BD (p. ej., después de migraciones, con ORMs sin tipos o con SQL crudo).
 
 ```typescript
-// data/users/schemas.ts
+// data/users/schemas/users.schemas.ts
 import * as z from "zod"
 
 export const UserRow = z.object({
@@ -378,7 +385,7 @@ export const UserRow = z.object({
 
 ```typescript
 // data/users/repository.ts
-import { UserRow } from "./schemas"
+import { UserRow } from "./schemas/users.schemas"
 
 export async function getUserById(id: string) {
   const row = await db.query("SELECT * FROM users WHERE id = $1", [id])
@@ -393,12 +400,14 @@ Si usas un ORM completamente tipado como Prisma o Drizzle, que genera los tipos 
 
 | Límite | Quién parsea | Ubicación del schema |
 |----------|------------|-----------------|
-| Controller de Nest.js | El `StandardSchemaValidationPipe` global, con el schema en `@Body({ schema })` | `[resource]/schemas.ts`, junto al controller |
-| Procedure de tRPC | tRPC mediante `.input()` | Inline o coubicado |
-| Server Action de Next.js | Al inicio de la función de la action | Junto a la action |
-| React Hook Form | zodResolver | `features/[name]/form-schemas.ts` |
-| Signal Forms de Angular | `validateStandardSchema()` en la schema function de `form()` | `features/[name]/form-schemas.ts` |
-| Variables de entorno | Al arrancar (parse, no safeParse) | `config/env.ts` |
-| Respuesta de una API externa | Después del fetch, antes de usarla | Junto al cliente de la API |
-| Resultados de la base de datos | Después de la consulta (si no está tipada) | Junto al acceso a datos |
-| Cola de mensajes | Al inicio del handler del consumidor | Junto al consumidor |
+| Controller de Nest.js | El `StandardSchemaValidationPipe` global, con el schema en `@Body({ schema })` | `dto/[nombre-de-la-feature].schemas.ts`, en la carpeta de la feature del controller |
+| Procedure de tRPC | tRPC mediante `.input()` | Inline o en `schemas/[nombre-de-la-feature].schemas.ts`, junto al router |
+| Server Action de Next.js | Al inicio de la función de la action | `schemas/[nombre-de-la-feature].schemas.ts`, junto a la action |
+| React Hook Form | zodResolver | `schemas/[nombre-de-la-feature].schemas.ts`, en la carpeta padre del componente del formulario |
+| Signal Forms de Angular | `validateStandardSchema()` en la schema function de `form()` | `schemas/[nombre-de-la-feature].schemas.ts`, en la carpeta padre del componente del formulario |
+| Variables de entorno | Al arrancar (parse, no safeParse) | `config/schemas/env.schemas.ts`; el parseo, en `config/env.ts` |
+| Respuesta de una API externa | Después del fetch, antes de usarla | `schemas/[nombre-de-la-feature].schemas.ts`, junto al cliente de la API |
+| Resultados de la base de datos | Después de la consulta (si no está tipada) | `schemas/[nombre-de-la-feature].schemas.ts`, junto al acceso a datos |
+| Cola de mensajes | Al inicio del handler del consumidor | `schemas/[nombre-de-la-feature].schemas.ts`, junto al consumidor |
+
+En Nest.js, todos estos schemas van en `dto/[nombre-de-la-feature].schemas.ts`, dentro de la carpeta de la feature, también el de la respuesta de otra API (p. ej., `auth/dto/auth.schemas.ts`) y el de las variables de entorno (`environments/dto/environment.schemas.ts`).

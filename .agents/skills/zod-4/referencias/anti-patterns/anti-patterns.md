@@ -209,7 +209,7 @@ z.discriminatedUnion("type", [
 ## reportInput en producción
 
 ```typescript
-// auth/schemas.ts
+// auth/dto/auth.schemas.ts
 import * as z from "zod"
 
 export const TokenResponseSchema = z.object({ accessToken: z.string(), refreshToken: z.string() })
@@ -218,7 +218,7 @@ export const TokenResponseSchema = z.object({ accessToken: z.string(), refreshTo
 ```typescript
 // auth/token.client.ts — un servicio de Nest.js que valida la respuesta de otra API
 import { Injectable, Logger } from "@nestjs/common"
-import { TokenResponseSchema } from "./schemas"
+import { TokenResponseSchema } from "./dto/auth.schemas"
 
 @Injectable()
 export class TokenClient {

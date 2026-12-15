@@ -434,7 +434,7 @@ it("produces structured errors for logging", () => {
 // scripts/export-schemas.ts
 import * as z from "zod"
 import { mkdirSync, writeFileSync } from "node:fs"
-import { OrderSchema } from "../src/api/schemas"
+import { OrderSchema } from "../src/api/orders/schemas/orders.schemas"
 
 mkdirSync("snapshots", { recursive: true })
 const jsonSchema = z.toJSONSchema(OrderSchema)

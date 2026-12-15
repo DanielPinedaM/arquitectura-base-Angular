@@ -552,7 +552,8 @@ Exporta los schemas como JSON Schema y haz commit de los snapshots. El CI falla 
 // scripts/export-schemas.ts
 import * as z from "zod"
 import { writeFileSync, mkdirSync } from "node:fs"
-import { UserSchema, OrderSchema } from "../src/api/schemas"
+import { UserSchema } from "../src/api/users/schemas/users.schemas"
+import { OrderSchema } from "../src/api/orders/schemas/orders.schemas"
 
 const schemas = { User: UserSchema, Order: OrderSchema }
 

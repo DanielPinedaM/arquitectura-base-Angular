@@ -44,7 +44,7 @@ app.useGlobalPipes(
 # Incorrecto
 
 ```typescript
-// users/schemas.ts
+// users/dto/users.schemas.ts
 import * as z from "zod"
 
 export const UserSchema = z.object({ name: z.string(), email: z.email() })

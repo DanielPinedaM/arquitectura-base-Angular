@@ -12,7 +12,7 @@ Sin métricas sobre los fallos de validación, no tienes visibilidad del comport
 # Incorrecto
 
 ```typescript
-// orders/schemas.ts
+// orders/dto/orders.schemas.ts
 import * as z from "zod"
 
 export const OrderSchema = z.object({ sku: z.string(), quantity: z.int().positive() })
@@ -23,7 +23,7 @@ export type OrderDto = z.infer<typeof OrderSchema>
 ```typescript
 // orders/orders.controller.ts
 import { Body, Controller, Post } from "@nestjs/common"
-import { OrderDto, OrderSchema } from "./schemas"
+import { OrderDto, OrderSchema } from "./dto/orders.schemas"
 
 // Sin monitoreo — la validación es una caja negra
 @Controller("api/orders")

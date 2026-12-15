@@ -39,7 +39,7 @@ function processOrder(data: unknown) {
 # Correcto
 
 ```typescript
-// orders/schemas.ts
+// orders/dto/orders.schemas.ts
 import * as z from "zod"
 
 export const OrderSchema = z.object({ id: z.string(), total: z.number().nonnegative() })
@@ -50,7 +50,7 @@ export type OrderDto = z.infer<typeof OrderSchema>
 ```typescript
 // orders/orders.controller.ts
 import { Body, Controller, Post } from "@nestjs/common"
-import { OrderDto, OrderSchema } from "./schemas"
+import { OrderDto, OrderSchema } from "./dto/orders.schemas"
 
 @Controller("orders")
 export class OrdersController {

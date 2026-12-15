@@ -14,7 +14,7 @@ En Nest.js, las peticiones se validan con el schema que recibe `@Body({ schema }
 # Incorrecto
 
 ```typescript
-// auth/schemas.ts
+// auth/dto/auth.schemas.ts
 import * as z from "zod"
 
 export const TokenResponseSchema = z.object({ accessToken: z.string(), refreshToken: z.string().min(32) })
@@ -23,7 +23,7 @@ export const TokenResponseSchema = z.object({ accessToken: z.string(), refreshTo
 ```typescript
 // auth/token.client.ts
 import { BadGatewayException, Injectable, Logger } from "@nestjs/common"
-import { TokenResponseSchema } from "./schemas"
+import { TokenResponseSchema } from "./dto/auth.schemas"
 
 @Injectable()
 export class TokenClient {
@@ -48,7 +48,7 @@ export class TokenClient {
 // auth/token.client.ts
 import { BadGatewayException, Injectable, Logger } from "@nestjs/common"
 import * as z from "zod"
-import { TokenResponseSchema } from "./schemas"
+import { TokenResponseSchema } from "./dto/auth.schemas"
 
 // BIEN: usar reportInput solo en desarrollo/depuración
 const parseOptions = {

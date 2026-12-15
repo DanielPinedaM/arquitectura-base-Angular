@@ -72,7 +72,8 @@ Detecta cambios no intencionados en los schemas haciendo commit de snapshots de 
 // scripts/export-schemas.ts
 import * as z from "zod"
 import { writeFileSync, mkdirSync } from "node:fs"
-import { UserSchema, OrderSchema } from "../src/api/schemas"
+import { UserSchema } from "../src/api/users/schemas/users.schemas"
+import { OrderSchema } from "../src/api/orders/schemas/orders.schemas"
 
 const schemas = {
   User: UserSchema,

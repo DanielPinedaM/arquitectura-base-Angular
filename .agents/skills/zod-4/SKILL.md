@@ -194,7 +194,7 @@ Cuando la skill `zod-4` y la documentación oficial de Zod se contradicen, tiene
 | Título y ruta archivo | ¿Cuándo leerlo? |
 | --- | --- |
 | [Parsear en los límites del sistema, no en la lógica de dominio](reglas/arquitectura/boundary-parsing.md) | Al decidir en qué capa validar: parsea una sola vez en el límite (controller, formulario, env, fetch) y pasa datos tipados a la lógica de dominio. |
-| [Ubicar los schemas junto a su capa de límite](reglas/arquitectura/schema-organization.md) | Al decidir en qué archivo va un schema: junto al límite que lo usa, con los tipos de dominio derivados con `z.infer`. |
+| [Ubicar los schemas junto a su capa de límite](reglas/arquitectura/schema-organization.md) | Al decidir en qué archivo va un schema: en `schemas/[nombre-de-la-feature].schemas.ts`, junto al límite que lo usa (en Nest.js, en `dto/[nombre-de-la-feature].schemas.ts`), con los tipos de dominio derivados con `z.infer`. |
 | [Evolucionar los schemas sin romper a los consumidores](reglas/arquitectura/schema-versioning.md) | Al cambiar un schema que ya tiene consumidores: haz cambios aditivos y revisa qué cambios son breaking. |
 
 #### [Observabilidad](reglas/observabilidad/)
