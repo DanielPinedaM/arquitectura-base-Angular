@@ -1,4 +1,4 @@
-import { ILoginForm, loginSchema } from '@/app/features/auth/iniciar-sesion/login.schemas';
+import { ILoginForm, loginSchema } from '@/app/features/auth/iniciar-sesion/schemas/login.schemas';
 import { environment } from '@/environments/environment';
 import { ApiResponse } from '@/shared/http-client/data-types/interfaces/http-client.interface';
 import CryptoService from '@/shared/services/Crypto.service';

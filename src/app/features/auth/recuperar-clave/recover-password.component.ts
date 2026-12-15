@@ -1,7 +1,7 @@
 import {
   IRecoverPasswordForm,
   recoverPasswordSchema,
-} from '@/app/features/auth/recuperar-clave/recover-password.schemas';
+} from '@/app/features/auth/recuperar-clave/schemas/recover-password.schemas';
 import { environment } from '@/environments/environment';
 import { ApiResponse } from '@/shared/http-client/data-types/interfaces/http-client.interface';
 import CryptoService from '@/shared/services/Crypto.service';
