@@ -101,7 +101,6 @@ export class HlmRadioComponent<T = unknown> {
 	/**
 	 * Evento emitido cuando cambia el estado checked de este radio button.
 	 */
-	// eslint-disable-next-line @angular-eslint/no-output-native
 	public readonly change = output<BrnRadioChange<T>>();
 
 	constructor() {

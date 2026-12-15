@@ -174,7 +174,6 @@ function restoreTransitionSuppression(manager: ElementClassManager): void {
 	}
 }
 
-// eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
 function setupGlobalObserver(platformId: Object): void {
 	if (isPlatformBrowser(platformId) && !globalObserver) {
 		/** Crear un único observer global que vigila todo el documento */
