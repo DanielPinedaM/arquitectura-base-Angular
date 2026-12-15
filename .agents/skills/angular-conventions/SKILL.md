@@ -113,9 +113,28 @@ src/
 │   └── features/ → Contiene todas las rutas y componentes después de iniciar sesión
 │       ├── auth/ → Rutas de autenticación
 │       │   ├── asignar-nueva-clave/ → Recuperar y cambiar la contraseña
+│       │   │   ├── assign-password.component.html
+│       │   │   ├── assign-password.component.ts
+│       │   │   └── schemas/
+│       │   │       └── assign-password.schemas.ts → Zod schema del formulario
+│       │   │
 │       │   ├── iniciar-sesion/ → Iniciar sesión
+│       │   │   ├── login.component.html
+│       │   │   ├── login.component.ts
+│       │   │   └── schemas/
+│       │   │       └── login.schemas.ts → Zod schema del formulario
+│       │   │
 │       │   ├── recuperar-clave/ → Enviar correo para recuperar contraseña
+│       │   │   ├── recover-password.component.html
+│       │   │   ├── recover-password.component.ts
+│       │   │   └── schemas/
+│       │   │       └── recover-password.schemas.ts → Zod schema del formulario
+│       │   │
 │       │   ├── registrarme/ → Formulario de registro de nuevo usuario
+│       │   │   ├── register.component.html
+│       │   │   ├── register.component.ts
+│       │   │   └── schemas/
+│       │   │       └── register.schemas.ts → Zod schema del formulario
 │       │   │
 │       │   ├── design/ → maquetación utilizada únicamente por auth
 │       │   │   └── layouts/
