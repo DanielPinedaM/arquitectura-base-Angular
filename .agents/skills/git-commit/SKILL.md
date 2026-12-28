@@ -13,7 +13,7 @@ Antes de crear cualquier commit, copiar este checklist y marcarlo a medida que s
 - [ ] 5. Redactar el encabezado y el `body` como lista de puntos.
 - [ ] 6. Obtener el autor desde `git config`.
 - [ ] 7. Escribir el mensaje en el archivo temporal, ejecutar `git commit --author ... -F` y eliminar el archivo; si quedan features, volver al paso 3.
-- [ ] 8. Mostrar el resultado de cada commit creado.
+- [ ] 8. Mostrar el resultado de cada commit creado y, si un git hook modificó archivos, informar sus cambios.
 
 # Cuándo Hacer un Commit
 * Únicamente cuando el usuario lo pida explícitamente en su mensaje. PROHIBIDO commitear de forma autónoma al terminar una tarea, fase, proceso, paso o modificación de código, aunque el trabajo haya concluido.
@@ -111,3 +111,15 @@ Motivos: `Write` guarda el texto tal cual, sin pasar por el shell. El archivo vi
 
 # Mostrar el Commit
 Tras crear cada commit, mostrar en la respuesta su encabezado (`<emoji> <type>(<scope>): <mensaje en español>`) y su `body`.
+
+# Informar los Cambios de los Git Hooks
+Aplica a cualquier git hook, sin importar qué operación de git lo active (`pre-commit`, `commit-msg`, `pre-push`, `post-merge`, `post-checkout`, `post-rewrite`, etc.), solo si existe y modificó archivos, por ejemplo mediante un linter con `--fix`, un formateador o un generador de código. Si no hay hook o no hizo cambios, no mencionarlo.
+
+1. Antes de la operación de git, registrar el estado de los archivos sin alterarlos.
+2. Después, aunque el hook la haya hecho fallar, comparar contra ese estado para aislar los cambios del hook de los del usuario y de los propios de la operación.
+3. Informar por cada cambio:
+   * **Herramienta:** nombre y hook que la ejecutó, p. ej. ESLint en `pre-commit`. Si no se puede determinar, decirlo; no suponerla.
+   * **Ubicación:** `archivo:línea`.
+   * **Cambio:** su fragmento del git diff en un bloque `diff`.
+
+Los cambios automáticos de estas herramientas están permitidos y no requieren autorización: es solo un informe, no detener el flujo ni pedir confirmación.
